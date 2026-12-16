@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="कला STUDIOS (Kala Studios) — From counter to customer. We build the software that runs your business, the website that represents it, and the marketing that scales it."
+  />
+  <title>कला STUDIOS — Software, Web &amp; Creative Agency</title>
+
+  <!-- Custom Devanagari Brand Favicons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <!-- Google Fonts: Exo 2 & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-preloading">
+  <!-- ===================================================================
+       EXPANDING-DOT PRELOADER (Backdrop + Dot Aligned to Hero Logo)
+       =================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-dot" id="preloaderDot"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor Follower -->
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Minimal Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo-link" aria-label="कला STUDIOS Home">
+        <img
+          src="assets/brand/kala-studios-light.png"
+          alt="कला STUDIOS"
+          class="nav-logo-img"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#project-pos" class="nav-link" data-filter-jump="software">Software</a></li>
+          <li><a href="#project-campus-cafe" class="nav-link" data-filter-jump="cinema">Cinema</a></li>
+          <li><a href="#founders" class="nav-link">Founders</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-pill btn-primary-nav" data-magnetic>
+          <span>Start a Project</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#project-pos" class="mobile-nav-link" data-filter-jump="software">Software</a>
+        <a href="#project-campus-cafe" class="mobile-nav-link" data-filter-jump="cinema">Cinema</a>
+        <a href="#founders" class="mobile-nav-link">Founders</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         ULTRA-MINIMAL HERO SECTION (Logo Lockup + Tagline + Scroll Cue)
+         =================================================================== -->
+    <section class="hero-section dark-band" id="hero">
+      <div class="hero-glow" aria-hidden="true" data-parallax="0.12"></div>
+
+      <div class="container hero-center-stage">
+        <div class="hero-brand-centerpiece" id="heroBrandCenterpiece">
+          <img
+            src="assets/brand/kala-studios-light.png"
+            alt="कला STUDIOS"
+            width="474"
+            height="322"
+            fetchpriority="high"
+            decoding="sync"
+            class="hero-logo-img"
+            id="heroLogoImg"
+            data-parallax="-0.05"
+          />
+        </div>
+
+        <p class="hero-tagline hero-stagger-2">From counter to customer.</p>
+      </div>
+
+      <a href="#about" class="scroll-cue hero-stagger-3" aria-label="Scroll to About">
+        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         DEDICATED ABOUT SECTION (85vh Statement + 3 Pillars)
+         =================================================================== -->
+    <section class="about-section light-band" id="about">
+      <div class="container about-container">
+        <span class="about-label mask-reveal"><span class="mask-inner">ABOUT</span></span>
+
+        <h1 class="about-statement">
+          <span class="mask-reveal"><span class="mask-inner">We build the <span class="text-orange">software</span> that runs your business,</span></span>
+          <span class="mask-reveal"><span class="mask-inner">the <span class="text-outline-dark">website</span> that represents it,</span></span>
+          <span class="mask-reveal"><span class="mask-inner">and the <span class="text-orange">marketing</span> that scales it.</span></span>
+        </h1>
+
+        <div class="about-pillars-grid">
+          <div class="about-pillar reveal">
+            <span class="pillar-heading">01 / Software</span>
+            <p>Custom POS &amp; modular operations systems engineered for real-world speed.</p>
+          </div>
+
+          <div class="about-pillar reveal">
+            <span class="pillar-heading">02 / Website</span>
+            <p>Immersive, high-converting digital flagships that command attention.</p>
+          </div>
+
+          <div class="about-pillar reveal">
+            <span class="pillar-heading">03 / Marketing</span>
+            <p>Commercial cinematography, high-retention reels &amp; scroll-stopping creatives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         OUR CUSTOMERS SECTION (3 Spacious Logo Slots)
+         =================================================================== -->
+    <section class="customers-section stone-band" id="customers">
+      <div class="container">
+        <p class="eyebrow-label mask-reveal"><span class="mask-inner">OUR CUSTOMERS</span></p>
+
+        <div class="customers-row">
+          <div class="customer-logo-slot reveal">
+            <!-- REPLACE WITH CAMPUS CAFE LOGO -->
+            <img
+              src="assets/logos/campus-cafe.jpg"
+              alt="Campus Cafe"
+              class="customer-logo-img"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="customer-logo-slot reveal">
+            <!-- REPLACE WITH BIT FOR BYTES LOGO -->
+            <img
+              src="assets/logos/bit-for-bytes.jpg"
+              alt="Bit for Bytes"
+              class="customer-logo-img"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="customer-logo-slot reveal">
+            <!-- REPLACE WITH ART & DINE LOGO -->
+            <img
+              src="assets/logos/art-and-dine.jpg"
+              alt="Art &amp; Dine"
+              class="customer-logo-img"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES SECTION (Clean 4-Row Interactive Accordion)
+         =================================================================== -->
+    <section class="services-section dark-band" id="services">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-headline mask-reveal">
+            <span class="mask-inner">What We <span class="text-orange">Build</span></span>
+          </h2>
+          <p class="section-subline reveal">Four focused disciplines, zero agency bloat.</p>
+        </div>
+
+        <div class="services-accordion" id="servicesAccordion">
+          <div class="accordion-item reveal">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="acc-num">01</span>
+              <span class="acc-title">Custom POS &amp; Management Software</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Modular POS and enterprise workflows tailored to retail, cafes, and industrial teams—enable only what you use.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="acc-num">02</span>
+              <span class="acc-title">Immersive Websites</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Custom-engineered, fast-loading digital flagships built around motion precision and conversion.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="acc-num">03</span>
+              <span class="acc-title">Cinema &amp; High-Retention Reels</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Concept-to-screen commercial shoots, brand trailers, and short-form edits paced for retention.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="acc-num">04</span>
+              <span class="acc-title">Creatives &amp; Content Calendars</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p>Scroll-stopping Instagram carousels, performance creatives, and consistent monthly publishing systems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PORTFOLIO ZONE (Sticky Filter Bar Scoped to Portfolio Projects)
+         =================================================================== -->
+    <div class="portfolio-zone">
+      <!-- MINIMAL PORTFOLIO TRACK FILTER BAR -->
+      <div class="portfolio-filter-bar" id="portfolioControls">
+      <div class="container filter-bar-inner">
+        <span class="filter-bar-label">SELECTED WORK</span>
+        <div class="portfolio-filters" role="tablist" aria-label="Filter Portfolio">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+            All <span class="tab-count">8</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="software">
+            Software <span class="tab-count">3</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cinema">
+            Cinema <span class="tab-count">5</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         WORK 01 (FLAGSHIP): CAFE MANAGEMENT & POS SAAS (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport dark-band"
+      id="project-pos"
+      data-project-track="software"
+    >
+      <div class="container pos-viewport-grid">
+        <div class="pos-copy-col">
+          <span class="project-kicker">SOFTWARE // 01</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Cafe Management &amp; <span class="text-orange">POS SaaS</span></span>
+          </h2>
+          <p class="project-one-line reveal">
+            Modular hospitality OS—toggle only the features your floor needs.
+          </p>
+
+          <div class="pos-status-line reveal">
+            <span class="module-counter" id="moduleCounter">12 / 22 Modules Active</span>
+          </div>
+
+          <div class="project-cta-wrap reveal">
+            <a href="#contact" class="btn btn-pill btn-orange" id="requestPosBuildBtn" data-magnetic>
+              <span>Deploy Stack</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sleek Bordered 5-Tab Modular POS Configurator Frame -->
+        <div class="pos-glass-frame reveal" data-parallax="0.04">
+          <div class="pos-category-tabs" id="posCategoryTabs" role="tablist" aria-label="POS Categories">
+            <button type="button" class="pos-cat-tab is-active" role="tab" aria-selected="true" data-pos-tab="foh">
+              FOH <em class="cat-count" data-cat-count="foh">6/6</em>
+            </button>
+            <button type="button" class="pos-cat-tab" role="tab" aria-selected="false" data-pos-tab="boh">
+              BOH &amp; Kitchen <em class="cat-count" data-cat-count="boh">3/6</em>
+            </button>
+            <button type="button" class="pos-cat-tab" role="tab" aria-selected="false" data-pos-tab="crm">
+              CRM &amp; Marketing <em class="cat-count" data-cat-count="crm">1/4</em>
+            </button>
+            <button type="button" class="pos-cat-tab" role="tab" aria-selected="false" data-pos-tab="analytics">
+              Analytics <em class="cat-count" data-cat-count="analytics">1/3</em>
+            </button>
+            <button type="button" class="pos-cat-tab" role="tab" aria-selected="false" data-pos-tab="nextgen">
+              Next-Gen &amp; RBAC <em class="cat-count" data-cat-count="nextgen">1/3</em>
+            </button>
+          </div>
+
+          <div class="pos-tab-panels" id="posTabPanels">
+            <!-- 1. Front-of-House (FOH) & Ordering -->
+            <div class="pos-tab-panel is-active" data-pos-panel="foh">
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="counter-pos" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>Counter POS Interface</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Touch-friendly color-coded grid for peak rushes</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="qr-ordering" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>QR Code Self-Ordering</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Table-specific scan, customize &amp; order</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="floor-plan" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>Digital Floor Plan &amp; Table Assignment</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Waiter handheld order &amp; seating lifecycle tracking</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="visual-seating" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>Visual Seating Status (Order &amp; CCTV)</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="state-badges"><i>empty</i><i>with_order</i><i>without_order</i><i>eating</i><i>dirty</i><i>waiting</i></span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="multi-payment" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>Multi-Payment &amp; Split-Bill</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Cash, Cards, UPI QR, Wallets</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="digital-ebill" data-mod-cat="foh" aria-pressed="true">
+                <div class="mod-head"><strong>Instant Digital E-Bill</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">WhatsApp / SMS itemized receipt + contact capture</span>
+              </button>
+            </div>
+
+            <!-- 2. Back-of-House (BOH) & Kitchen -->
+            <div class="pos-tab-panel" data-pos-panel="boh" hidden>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="kds" data-mod-cat="boh" aria-pressed="true">
+                <div class="mod-head"><strong>Kitchen Display System (KDS)</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">WebSocket real-time routing to stations</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="urgency-timers" data-mod-cat="boh" aria-pressed="true">
+                <div class="mod-head"><strong>Color-Coded Urgency Timers</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Dynamic yellow/red alerts for bottlenecks</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="toggle-86" data-mod-cat="boh" aria-pressed="true">
+                <div class="mod-head"><strong>86-Item Quick Toggle</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Instant out-of-stock sync across QR &amp; counter</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="ingredient-inventory" data-mod-cat="boh" aria-pressed="false">
+                <div class="mod-head"><strong>Ingredient-Level Inventory</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Auto raw-material deduction via recipe mappings</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="restock-calc" data-mod-cat="boh" aria-pressed="false">
+                <div class="mod-head"><strong>Automated Restock Calculator</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Consumption-based restock suggestions</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="live-cogs" data-mod-cat="boh" aria-pressed="false">
+                <div class="mod-head"><strong>Live COGS &amp; Profit Engine</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Real-time ingredient cost vs. sales margin</span>
+              </button>
+            </div>
+
+            <!-- 3. CRM & Automated Marketing -->
+            <div class="pos-tab-panel" data-pos-panel="crm" hidden>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="freq-orders" data-mod-cat="crm" aria-pressed="true">
+                <div class="mod-head"><strong>Frequent Order Storage</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Auto-logs preferences by phone number</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="loyalty" data-mod-cat="crm" aria-pressed="false">
+                <div class="mod-head"><strong>Custom Loyalty Programs</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Admin-configured points &amp; milestone discounts</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="retargeting" data-mod-cat="crm" aria-pressed="false">
+                <div class="mod-head"><strong>Targeted Retargeting</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Automated SMS/push offers from order history</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="feedback-loops" data-mod-cat="crm" aria-pressed="false">
+                <div class="mod-head"><strong>Automated Feedback Loops</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Post-purchase private rating prompts</span>
+              </button>
+            </div>
+
+            <!-- 4. Analytics & Integrations -->
+            <div class="pos-tab-panel" data-pos-panel="analytics" hidden>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="z-reports" data-mod-cat="analytics" aria-pressed="true">
+                <div class="mod-head"><strong>Automated Daily Z-Reports</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Revenue, cash drawers, voids &amp; discounts</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="peak-hour" data-mod-cat="analytics" aria-pressed="false">
+                <div class="mod-head"><strong>Peak Hour &amp; Star Products</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Traffic &amp; top-item insights for staffing</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="aggregator-sync" data-mod-cat="analytics" aria-pressed="false">
+                <div class="mod-head"><strong>Delivery Aggregator Sync</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Swiggy &amp; Zomato orders directly into KDS</span>
+              </button>
+            </div>
+
+            <!-- 5. Next-Gen & Security -->
+            <div class="pos-tab-panel" data-pos-panel="nextgen" hidden>
+              <button type="button" class="pos-mod-btn" data-mod-id="dayparting" data-mod-cat="nextgen" aria-pressed="false">
+                <div class="mod-head"><strong>Time-Based Menu Dayparting</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Auto-switch breakfast, lunch &amp; happy-hour</span>
+              </button>
+              <button type="button" class="pos-mod-btn" data-mod-id="weather-menus" data-mod-cat="nextgen" aria-pressed="false">
+                <div class="mod-head"><strong>Weather-Responsive Menus</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Dynamic hot/cold drink prompts via climate</span>
+              </button>
+              <button type="button" class="pos-mod-btn is-on" data-mod-id="rbac-5tier" data-mod-cat="nextgen" aria-pressed="true">
+                <div class="mod-head"><strong>5-Tier RBAC Security</strong><span class="mod-switch" aria-hidden="true"></span></div>
+                <span class="mod-sub">Admin, Counter, Kitchen, Waiters &amp; Customers</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pos-frame-footer">
+            <div class="preset-strip" role="group" aria-label="Quick Presets">
+              <button type="button" class="preset-chip" data-preset="express">Express Cafe</button>
+              <button type="button" class="preset-chip" data-preset="full">Full Bistro</button>
+              <button type="button" class="preset-chip" data-preset="all">All 22</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 02: CORE-H (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport light-band"
+      id="project-coreh"
+      data-project-track="software"
+    >
+      <div class="container single-viewport-split">
+        <div class="minimal-stat-frame dark-frame reveal" data-parallax="0.05">
+          <span class="frame-mono">CORE-H // FLUTTER &amp; FIRESTORE</span>
+          <div class="frame-big-pair">
+            <div>
+              <strong>540+</strong>
+              <span>Employees</span>
+            </div>
+            <div>
+              <strong>-30%</strong>
+              <span>Shift Downtime</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewport-copy">
+          <span class="project-kicker">SOFTWARE // 02</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Core-H</span>
+          </h2>
+          <p class="project-one-line-dark reveal">
+            Enterprise shift logging, predictor algorithms, and issue triage across 540+ plant employees.
+          </p>
+          <a
+            href="https://github.com/Raghuraj1/CoreH"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-dark reveal"
+            data-magnetic
+          >
+            <span>GitHub</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 03: LEXIS (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport dark-band"
+      id="project-lexis"
+      data-project-track="software"
+    >
+      <div class="container single-viewport-split is-reversed">
+        <div class="viewport-copy">
+          <span class="project-kicker">SOFTWARE // 03</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">LEXIS</span>
+          </h2>
+          <p class="project-one-line reveal">
+            AI-powered English learning, line-by-line grammar diagnostics, and live community chat via Gemini API.
+          </p>
+          <a
+            href="https://github.com/Raghuraj1/Lexis"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-white reveal"
+            data-magnetic
+          >
+            <span>GitHub</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="minimal-stat-frame surface-frame reveal" data-parallax="0.05">
+          <span class="frame-mono">LEXIS // FLUTTER &amp; GEMINI API</span>
+          <div class="frame-big-pair">
+            <div>
+              <strong>NLP</strong>
+              <span>Grammar Eval</span>
+            </div>
+            <div>
+              <strong>Live</strong>
+              <span>Firestore Chat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 04: CAMPUS CAFE (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport light-band"
+      id="project-campus-cafe"
+      data-project-track="cinema"
+    >
+      <div class="container single-viewport-split">
+        <div class="video-stage reveal" data-parallax="0.05">
+          <button
+            type="button"
+            class="stage-player-btn"
+            data-cursor="media"
+            data-video-id="ZCwaKYhrdEY"
+            data-video-title="Campus Cafe — Startup Launch Trailer"
+            data-video-category="Commercial Cinematography"
+            data-video-url="https://youtu.be/ZCwaKYhrdEY?si=Gqzya3czTVAOgdls"
+            aria-label="Play Campus Cafe Startup Launch Trailer"
+          >
+            <img
+              src="https://img.youtube.com/vi/ZCwaKYhrdEY/hqdefault.jpg"
+              alt="Campus Cafe Startup Launch Trailer"
+              loading="lazy"
+            />
+            <span class="stage-scrim"></span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="viewport-copy">
+          <span class="project-kicker">COMMERCIAL CINEMATOGRAPHY // 04</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Campus Cafe</span>
+          </h2>
+          <p class="project-one-line-dark reveal">
+            Startup launch trailer crafted for Campus Cafe at AKGEC.
+          </p>
+          <a
+            href="https://youtu.be/ZCwaKYhrdEY?si=Gqzya3czTVAOgdls"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-dark reveal"
+            data-magnetic
+          >
+            <span>YouTube</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 05: TAAL (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport dark-band"
+      id="project-taal"
+      data-project-track="cinema"
+    >
+      <div class="container single-viewport-split is-reversed">
+        <div class="viewport-copy">
+          <span class="project-kicker">EVENT CINEMATOGRAPHY // 05</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">TAAL &mdash; AKGEC</span>
+          </h2>
+          <p class="project-one-line reveal">
+            Fast-paced performance film capturing stage energy and choreography.
+          </p>
+          <a
+            href="https://youtu.be/8-tTrYHGfBg?si=jDCEjT31-6W_dBBl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-white reveal"
+            data-magnetic
+          >
+            <span>YouTube</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="video-stage reveal" data-parallax="0.05">
+          <button
+            type="button"
+            class="stage-player-btn"
+            data-cursor="media"
+            data-video-id="8-tTrYHGfBg"
+            data-video-title="TAAL — AKGEC Dance Society Showcase"
+            data-video-category="Event Cinematography"
+            data-video-url="https://youtu.be/8-tTrYHGfBg?si=jDCEjT31-6W_dBBl"
+            aria-label="Play TAAL AKGEC Dance Society Showcase"
+          >
+            <img
+              src="https://img.youtube.com/vi/8-tTrYHGfBg/hqdefault.jpg"
+              alt="TAAL AKGEC Dance Society Showcase"
+              loading="lazy"
+            />
+            <span class="stage-scrim"></span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 06: BIT FOR BYTES — OFFICIAL TRAILER (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport light-band"
+      id="project-bfb-1"
+      data-project-track="cinema"
+    >
+      <div class="container single-viewport-split">
+        <div class="video-stage reveal" data-parallax="0.05">
+          <button
+            type="button"
+            class="stage-player-btn"
+            data-cursor="media"
+            data-video-id="nA3B8FYgkSY"
+            data-video-title="Bit for Bytes — Official Trailer"
+            data-video-category="Brand Promo"
+            data-video-url="https://youtu.be/nA3B8FYgkSY"
+            aria-label="Play Bit for Bytes Official Trailer"
+          >
+            <img
+              src="https://img.youtube.com/vi/nA3B8FYgkSY/hqdefault.jpg"
+              alt="Bit for Bytes Official Trailer"
+              loading="lazy"
+            />
+            <span class="stage-scrim"></span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="viewport-copy">
+          <span class="project-kicker">BRAND PROMO // 06</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Bit for Bytes &mdash; Trailer</span>
+          </h2>
+          <p class="project-one-line-dark reveal">
+            Cinematic teaser engineered for hype and instant brand recall.
+          </p>
+          <a
+            href="https://youtu.be/nA3B8FYgkSY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-dark reveal"
+            data-magnetic
+          >
+            <span>YouTube</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 07: BIT FOR BYTES — PART 2 (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport dark-band"
+      id="project-bfb-2"
+      data-project-track="cinema"
+    >
+      <div class="container single-viewport-split is-reversed">
+        <div class="viewport-copy">
+          <span class="project-kicker">RETENTION EDIT // 07</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Bit for Bytes &mdash; Part 2</span>
+          </h2>
+          <p class="project-one-line reveal">
+            Second-phase promotional reel built for high engagement.
+          </p>
+          <a
+            href="https://youtu.be/t6-uj5Qql2Q"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-white reveal"
+            data-magnetic
+          >
+            <span>YouTube</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="video-stage reveal" data-parallax="0.05">
+          <button
+            type="button"
+            class="stage-player-btn"
+            data-cursor="media"
+            data-video-id="t6-uj5Qql2Q"
+            data-video-title="Bit for Bytes — Promotion Part 2"
+            data-video-category="Retention Edit"
+            data-video-url="https://youtu.be/t6-uj5Qql2Q"
+            aria-label="Play Bit for Bytes Promotion Part 2"
+          >
+            <img
+              src="https://img.youtube.com/vi/t6-uj5Qql2Q/hqdefault.jpg"
+              alt="Bit for Bytes Promotion Part 2"
+              loading="lazy"
+            />
+            <span class="stage-scrim"></span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WORK 08: ART AND DINE (100vh)
+         =================================================================== -->
+    <section
+      class="project-viewport light-band"
+      id="project-art-dine"
+      data-project-track="cinema"
+    >
+      <div class="container single-viewport-split">
+        <div class="video-stage reveal" data-parallax="0.05">
+          <button
+            type="button"
+            class="stage-player-btn"
+            data-cursor="media"
+            data-video-id="-QjTF4JuC3E"
+            data-video-title="Art and Dine — Hospitality Marketing Reel"
+            data-video-category="Hospitality Reel"
+            data-video-url="https://youtu.be/-QjTF4JuC3E?si=IUpzuLT7CBJ5dc8X"
+            aria-label="Play Art and Dine Hospitality Marketing Reel"
+          >
+            <img
+              src="https://img.youtube.com/vi/-QjTF4JuC3E/hqdefault.jpg"
+              alt="Art and Dine Hospitality Marketing Reel"
+              loading="lazy"
+            />
+            <span class="stage-scrim"></span>
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" /></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="viewport-copy">
+          <span class="project-kicker">HOSPITALITY REEL // 08</span>
+          <h2 class="project-headline mask-reveal">
+            <span class="mask-inner">Art and Dine</span>
+          </h2>
+          <p class="project-one-line-dark reveal">
+            Visual storytelling capturing dining ambiance and brand appeal.
+          </p>
+          <a
+            href="https://youtu.be/-QjTF4JuC3E?si=IUpzuLT7CBJ5dc8X"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-pill btn-dark reveal"
+            data-magnetic
+          >
+            <span>YouTube</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    </div><!-- /.portfolio-zone -->
+
+    <!-- ===================================================================
+         FOUNDERS SECTION (Ultra-Clean Portrait Cards)
+         =================================================================== -->
+    <section class="founders-section dark-band" id="founders">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-headline mask-reveal">
+            <span class="mask-inner">Meet the <span class="text-orange">Founders</span></span>
+          </h2>
+          <p class="section-subline reveal">Engineering and cinema under direct leadership.</p>
+        </div>
+
+        <div class="founders-grid">
+          <article class="founder-card reveal">
+            <div class="founder-portrait-frame">
+              <!-- REPLACE WITH RAGHURAJ PHOTO -->
+              <!-- <img src="assets/raghuraj.jpg" alt="Raghuraj Pratap Singh" class="founder-photo" /> -->
+              <div class="portrait-placeholder" role="img" aria-label="Raghuraj Pratap Singh portrait placeholder">
+                <span class="placeholder-code">PHOTO SLOT // RAGHURAJ</span>
+              </div>
+              <div class="founder-glass-plate">
+                <h3>Raghuraj Pratap Singh</h3>
+              </div>
+            </div>
+            <a
+              href="https://instagram.com/raghuraj_singhhh"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="founder-ig-link"
+            >
+              @raghuraj_singhhh &#8599;
+            </a>
+          </article>
+
+          <article class="founder-card reveal">
+            <div class="founder-portrait-frame">
+              <!-- REPLACE WITH NIHAL PHOTO -->
+              <!-- <img src="assets/nihal.jpg" alt="Nihal Verma" class="founder-photo" /> -->
+              <div class="portrait-placeholder" role="img" aria-label="Nihal Verma portrait placeholder">
+                <span class="placeholder-code">PHOTO SLOT // NIHAL</span>
+              </div>
+              <div class="founder-glass-plate">
+                <h3>Nihal Verma</h3>
+              </div>
+            </div>
+            <a
+              href="https://instagram.com/nihalflims"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="founder-ig-link"
+            >
+              @nihalflims &#8599;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION (Minimal Form + Copy Email)
+         =================================================================== -->
+    <section class="contact-section light-band" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info-col">
+          <h2 class="section-headline mask-reveal">
+            <span class="mask-inner">Start a <span class="text-orange">Project</span></span>
+          </h2>
+          <p class="contact-subcopy reveal">
+            Tell us what you are building and reach us directly.
+          </p>
+
+          <div class="email-direct reveal">
+            <a href="mailto:singhraghuraj072@gmail.com" class="email-link">
+              singhraghuraj072@gmail.com
+            </a>
+            <button
+              type="button"
+              class="copy-btn"
+              id="copyEmailBtn"
+              data-copy-text="singhraghuraj072@gmail.com"
+            >
+              <span id="copyBtnLabel">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-form-col reveal">
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="service-pills" id="inquiryServicePills" role="group" aria-label="Services">
+              <button type="button" class="service-pill" data-service="Cafe POS SaaS" aria-pressed="false">Cafe POS SaaS</button>
+              <button type="button" class="service-pill" data-service="Immersive Website" aria-pressed="false">Website</button>
+              <button type="button" class="service-pill" data-service="Cinematography & Reels" aria-pressed="false">Cinema &amp; Reels</button>
+              <button type="button" class="service-pill" data-service="Creatives & Content Calendar" aria-pressed="false">Creatives</button>
+            </div>
+            <p class="field-error" id="servicesError" hidden>Select at least one service.</p>
+
+            <div class="form-row-2col">
+              <input type="text" id="clientName" class="line-input" placeholder="Your Name *" required />
+              <input type="text" id="businessName" class="line-input" placeholder="Business / Brand" />
+            </div>
+            <p class="field-error" id="nameError" hidden>Name is required.</p>
+
+            <input type="text" id="clientContact" class="line-input" placeholder="Email or Phone *" required />
+            <p class="field-error" id="contactError" hidden>Email or phone is required.</p>
+
+            <textarea id="projectBrief" rows="3" class="line-input line-textarea" placeholder="Short project brief *" required></textarea>
+            <p class="field-error" id="briefError" hidden>Brief is required.</p>
+
+            <button type="submit" class="btn btn-pill btn-white btn-submit" data-magnetic>
+              <span>Send Inquiry</span>
+            </button>
+          </form>
+
+          <div class="form-confirmation" id="formConfirmation" hidden>
+            <h3>Ready, <span id="confirmName">Partner</span>.</h3>
+            <div class="confirm-summary" id="confirmSummary"></div>
+            <div class="confirm-actions">
+              <a href="#" id="mailtoFallbackLink" class="btn btn-pill btn-orange">Open Email Client</a>
+              <button type="button" class="btn btn-pill btn-outline-light" id="resetFormBtn">Edit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer with कला STUDIOS Logo Lockup -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="brand-logo-link" aria-label="कला STUDIOS Home">
+        <img
+          src="assets/brand/kala-studios-light.png"
+          alt="कला STUDIOS"
+          class="footer-logo-img"
+        />
+      </a>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> कला STUDIOS</p>
+    </div>
+  </footer>
+
+  <!-- YouTube Video Lightbox Modal -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle" hidden>
+    <div class="video-modal-backdrop" id="modalBackdrop"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-header">
+        <div>
+          <span class="modal-cat" id="modalVideoCategory"></span>
+          <h3 class="modal-title" id="modalVideoTitle"></h3>
+        </div>
+        <div class="modal-header-actions">
+          <a href="#" id="modalYoutubeExternal" target="_blank" rel="noopener noreferrer" class="modal-ext-btn">YouTube &#8599;</a>
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close video">&times;</button>
+        </div>
+      </div>
+      <div class="video-embed-frame">
+        <iframe
+          id="youtubeIframe"
+          src=""
+          title="कला STUDIOS Video Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
