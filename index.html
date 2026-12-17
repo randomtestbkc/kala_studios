@@ -41,7 +41,7 @@
     <div class="container header-inner">
       <a href="#hero" class="brand-logo-link" aria-label="कला STUDIOS Home">
         <img
-          src="assets/brand/kala-studios-light.png"
+          src="assets/kala-studios-logo-light.png"
           alt="कला STUDIOS"
           class="nav-logo-img"
         />
@@ -99,10 +99,10 @@
       <div class="container hero-center-stage">
         <div class="hero-brand-centerpiece" id="heroBrandCenterpiece">
           <img
-            src="assets/brand/kala-studios-light.png"
+            src="assets/kala-studios-logo-light.png"
             alt="कला STUDIOS"
-            width="474"
-            height="322"
+            width="836"
+            height="565"
             fetchpriority="high"
             decoding="sync"
             class="hero-logo-img"
@@ -125,7 +125,7 @@
          =================================================================== -->
     <section class="about-section light-band" id="about">
       <div class="container about-container">
-        <span class="about-label mask-reveal"><span class="mask-inner">ABOUT</span></span>
+        <span class="about-label mask-reveal"><span class="mask-inner">ABOUT // <img src="assets/kala-mark.png" alt="कला" class="inline-kala-mark" /> STUDIOS</span></span>
 
         <h1 class="about-statement">
           <span class="mask-reveal"><span class="mask-inner">We build the <span class="text-orange">software</span> that runs your business,</span></span>
@@ -160,35 +160,50 @@
         <p class="eyebrow-label mask-reveal"><span class="mask-inner">OUR CUSTOMERS</span></p>
 
         <div class="customers-row">
-          <div class="customer-logo-slot reveal">
-            <!-- REPLACE WITH CAMPUS CAFE LOGO -->
+          <button
+            type="button"
+            class="customer-logo-slot reveal"
+            data-customer="campus-cafe"
+            aria-label="Inspect Campus Cafe case study"
+          >
             <img
               src="assets/logos/campus-cafe.jpg"
               alt="Campus Cafe"
               class="customer-logo-img"
               loading="lazy"
             />
-          </div>
+            <span class="customer-open-hint">View Work &#8599;</span>
+          </button>
 
-          <div class="customer-logo-slot reveal">
-            <!-- REPLACE WITH BIT FOR BYTES LOGO -->
+          <button
+            type="button"
+            class="customer-logo-slot reveal"
+            data-customer="bit-for-bytes"
+            aria-label="Inspect Bit for Bytes case study"
+          >
             <img
               src="assets/logos/bit-for-bytes.jpg"
               alt="Bit for Bytes"
               class="customer-logo-img"
               loading="lazy"
             />
-          </div>
+            <span class="customer-open-hint">View Work &#8599;</span>
+          </button>
 
-          <div class="customer-logo-slot reveal">
-            <!-- REPLACE WITH ART & DINE LOGO -->
+          <button
+            type="button"
+            class="customer-logo-slot reveal"
+            data-customer="art-and-dine"
+            aria-label="Inspect Art and Dine case study"
+          >
             <img
               src="assets/logos/art-and-dine.jpg"
               alt="Art &amp; Dine"
               class="customer-logo-img"
               loading="lazy"
             />
-          </div>
+            <span class="customer-open-hint">View Work &#8599;</span>
+          </button>
         </div>
       </div>
     </section>
@@ -307,8 +322,43 @@
           </div>
         </div>
 
-        <!-- Sleek Bordered 5-Tab Modular POS Configurator Frame -->
+        <!-- Sleek Bordered Live Order Flow + 5-Tab Modular POS Configurator Frame -->
         <div class="pos-glass-frame reveal" data-parallax="0.04">
+          <!-- Live Animated Order Flow Node Diagram -->
+          <div class="pos-flow-diagram" aria-label="Live POS Order Flow Diagram">
+            <div class="flow-header">
+              <span class="flow-live-badge"><i class="live-pulse-dot" aria-hidden="true"></i> LIVE ORDER FLOW</span>
+              <span class="flow-status-pill" id="posFlowStatus">ACTIVE</span>
+            </div>
+            <div class="flow-nodes-track">
+              <div class="flow-node is-lit" data-flow-step="0">
+                <span class="flow-node-tag">01 // INPUT</span>
+                <strong>QR Table / Counter POS</strong>
+              </div>
+              <div class="flow-connector" aria-hidden="true">
+                <span class="flow-pulse-bead"></span>
+              </div>
+              <div class="flow-node" data-flow-step="1">
+                <span class="flow-node-tag">02 // KITCHEN</span>
+                <strong>KDS Kitchen Routing</strong>
+              </div>
+              <div class="flow-connector" aria-hidden="true">
+                <span class="flow-pulse-bead"></span>
+              </div>
+              <div class="flow-node" data-flow-step="2">
+                <span class="flow-node-tag">03 // LEDGER</span>
+                <strong>Inventory &amp; COGS Deduction</strong>
+              </div>
+              <div class="flow-connector" aria-hidden="true">
+                <span class="flow-pulse-bead"></span>
+              </div>
+              <div class="flow-node" data-flow-step="3">
+                <span class="flow-node-tag">04 // OUTPUT</span>
+                <strong>WhatsApp E-Bill &amp; Z-Report</strong>
+              </div>
+            </div>
+          </div>
+
           <div class="pos-category-tabs" id="posCategoryTabs" role="tablist" aria-label="POS Categories">
             <button type="button" class="pos-cat-tab is-active" role="tab" aria-selected="true" data-pos-tab="foh">
               FOH <em class="cat-count" data-cat-count="foh">6/6</em>
@@ -457,17 +507,33 @@
       data-project-track="software"
     >
       <div class="container single-viewport-split">
-        <div class="minimal-stat-frame dark-frame reveal" data-parallax="0.05">
-          <span class="frame-mono">CORE-H // FLUTTER &amp; FIRESTORE</span>
-          <div class="frame-big-pair">
-            <div>
-              <strong>540+</strong>
-              <span>Employees</span>
+        <!-- Live Scrolling Shift & Operations Log Feed -->
+        <div class="live-ops-card reveal" data-parallax="0.05" aria-label="Core-H Live Operations Feed">
+          <div class="ops-topbar">
+            <span class="ops-live-label"><i class="live-pulse-dot is-emerald" aria-hidden="true"></i> LIVE OPS FEED</span>
+            <span class="ops-online-pill">540/540 ONLINE</span>
+          </div>
+
+          <div class="ops-feed-viewport">
+            <div class="ops-feed-track">
+              <div class="ops-log-group">
+                <div class="ops-log-row"><span class="log-ts">[06:00:12]</span><span class="log-msg">SHIFT A&rarr;B HANDOVER &mdash; PREDICTOR SYNC OK</span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:01:04]</span><span class="log-msg">ISSUE #402 TRIAGED &mdash; <em class="log-gold">MTTR -30%</em></span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:02:18]</span><span class="log-msg">USER CODE #H540 VERIFIED &mdash; LOGGED</span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:03:09]</span><span class="log-msg">PLANT STATUS &mdash; <em class="log-emerald">540/540 ONLINE</em></span></div>
+              </div>
+              <div class="ops-log-group" aria-hidden="true">
+                <div class="ops-log-row"><span class="log-ts">[06:00:12]</span><span class="log-msg">SHIFT A&rarr;B HANDOVER &mdash; PREDICTOR SYNC OK</span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:01:04]</span><span class="log-msg">ISSUE #402 TRIAGED &mdash; <em class="log-gold">MTTR -30%</em></span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:02:18]</span><span class="log-msg">USER CODE #H540 VERIFIED &mdash; LOGGED</span></div>
+                <div class="ops-log-row"><span class="log-ts">[06:03:09]</span><span class="log-msg">PLANT STATUS &mdash; <em class="log-emerald">540/540 ONLINE</em></span></div>
+              </div>
             </div>
-            <div>
-              <strong>-30%</strong>
-              <span>Shift Downtime</span>
-            </div>
+          </div>
+
+          <div class="ops-footer-stats">
+            <span><strong>540+</strong> Employees</span>
+            <span><strong>-30%</strong> Handover Downtime</span>
           </div>
         </div>
 
@@ -526,16 +592,44 @@
           </a>
         </div>
 
-        <div class="minimal-stat-frame surface-frame reveal" data-parallax="0.05">
-          <span class="frame-mono">LEXIS // FLUTTER &amp; GEMINI API</span>
-          <div class="frame-big-pair">
-            <div>
-              <strong>NLP</strong>
-              <span>Grammar Eval</span>
+        <!-- Animated AI NLP Signal & Grammar Pulse -->
+        <div class="nlp-diagram-card reveal" data-parallax="0.05" aria-label="LEXIS AI NLP Signal Diagram">
+          <div class="nlp-topbar">
+            <span class="nlp-label">GEMINI NLP PIPELINE</span>
+            <div class="nlp-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div>
-              <strong>Live</strong>
-              <span>Firestore Chat</span>
+          </div>
+
+          <div class="nlp-flow-stage">
+            <div class="nlp-node nlp-input">
+              <span class="nlp-tag">INPUT</span>
+              <strong>User Sentence Input</strong>
+            </div>
+
+            <div class="nlp-bridge" aria-hidden="true">
+              <span class="flow-pulse-bead"></span>
+            </div>
+
+            <div class="nlp-engine-node">
+              <span class="engine-ring" aria-hidden="true"></span>
+              <span class="nlp-tag">CORE</span>
+              <strong>Gemini NLP Engine</strong>
+            </div>
+
+            <svg class="nlp-fan-svg" viewBox="0 0 80 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="fan-line" d="M 0 90 C 40 90, 40 28, 80 28" />
+              <path class="fan-line" d="M 0 90 L 80 90" />
+              <path class="fan-line" d="M 0 90 C 40 90, 40 152, 80 152" />
+              <path class="fan-pulse fan-pulse-1" d="M 0 90 C 40 90, 40 28, 80 28" />
+              <path class="fan-pulse fan-pulse-2" d="M 0 90 L 80 90" />
+              <path class="fan-pulse fan-pulse-3" d="M 0 90 C 40 90, 40 152, 80 152" />
+            </svg>
+
+            <div class="nlp-outputs">
+              <div class="nlp-out-pill"><span>01</span> Grammar Check</div>
+              <div class="nlp-out-pill"><span>02</span> Daily Vocab</div>
+              <div class="nlp-out-pill"><span>03</span> Live Community Chat</div>
             </div>
           </div>
         </div>
@@ -832,52 +926,51 @@
           <h2 class="section-headline mask-reveal">
             <span class="mask-inner">Meet the <span class="text-orange">Founders</span></span>
           </h2>
-          <p class="section-subline reveal">Engineering and cinema under direct leadership.</p>
         </div>
 
         <div class="founders-grid">
           <article class="founder-card reveal">
-            <div class="founder-portrait-frame">
-              <img
-                src="assets/raghuraj-photo.webp"
-                alt="Raghuraj Pratap Singh operating a camera gimbal"
-                class="founder-photo"
-                loading="lazy"
-              />
-              <div class="founder-glass-plate">
-                <h3>Raghuraj Pratap Singh</h3>
-              </div>
-            </div>
-            <a
-              href="https://instagram.com/raghuraj_singhhh"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="founder-ig-link"
+            <button
+              type="button"
+              class="founder-avatar-card"
+              data-founder="raghuraj"
+              aria-label="View profile for Raghuraj Pratap Singh"
             >
-              @raghuraj_singhhh &#8599;
-            </a>
+              <div class="founder-avatar-frame">
+                <img
+                  src="assets/raghuraj-avatar.jpg"
+                  alt="Raghuraj Pratap Singh"
+                  class="founder-avatar-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="founder-card-foot">
+                <h3>Raghuraj Pratap Singh</h3>
+                <span class="avatar-open-hint">View Profile &#8599;</span>
+              </div>
+            </button>
           </article>
 
           <article class="founder-card reveal">
-            <div class="founder-portrait-frame">
-              <img
-                src="assets/nihal-photo.jpg"
-                alt="Nihal Verma portrait"
-                class="founder-photo"
-                loading="lazy"
-              />
-              <div class="founder-glass-plate">
-                <h3>Nihal Verma</h3>
-              </div>
-            </div>
-            <a
-              href="https://instagram.com/nihalflims"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="founder-ig-link"
+            <button
+              type="button"
+              class="founder-avatar-card"
+              data-founder="nihal"
+              aria-label="View profile for Nihal Verma"
             >
-              @nihalflims &#8599;
-            </a>
+              <div class="founder-avatar-frame">
+                <img
+                  src="assets/nihal-avatar.jpg"
+                  alt="Nihal Verma"
+                  class="founder-avatar-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="founder-card-foot">
+                <h3>Nihal Verma</h3>
+                <span class="avatar-open-hint">View Profile &#8599;</span>
+              </div>
+            </button>
           </article>
         </div>
       </div>
@@ -897,14 +990,15 @@
           </p>
 
           <div class="email-direct reveal">
-            <a href="mailto:singhraghuraj072@gmail.com" class="email-link">
-              singhraghuraj072@gmail.com
+            <a href="mailto:support.kalastudios@gmail.com" class="email-link">
+              support.kalastudios@gmail.com
             </a>
             <button
               type="button"
               class="copy-btn"
               id="copyEmailBtn"
-              data-copy-text="singhraghuraj072@gmail.com"
+              data-copy-text="support.kalastudios@gmail.com"
+              aria-label="Copy support.kalastudios@gmail.com"
             >
               <span id="copyBtnLabel">Copy</span>
             </button>
@@ -951,17 +1045,17 @@
     </section>
   </main>
 
-  <!-- Minimal Footer with कला STUDIOS Logo Lockup -->
+  <!-- Minimal Footer with Verbatim कला STUDIOS Logo Lockup -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="#hero" class="brand-logo-link" aria-label="कला STUDIOS Home">
         <img
-          src="assets/brand/kala-studios-light.png"
+          src="assets/kala-studios-logo-light.png"
           alt="कला STUDIOS"
           class="footer-logo-img"
         />
       </a>
-      <p class="footer-copy">&copy; <span id="currentYear">2026</span> कला STUDIOS</p>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> <img src="assets/kala-mark-light.png" alt="कला" class="inline-kala-mark is-sm" /> STUDIOS</p>
     </div>
   </footer>
 
@@ -988,6 +1082,50 @@
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split-Pane Customer Modal -->
+  <div class="split-modal" id="customerModal" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle" hidden>
+    <div class="split-modal-backdrop" data-modal-close="customer"></div>
+    <div class="split-modal-dialog">
+      <button type="button" class="split-modal-close" data-modal-close="customer" aria-label="Close customer details">&times;</button>
+      <div class="split-modal-grid">
+        <div class="split-modal-media is-light-stage">
+          <img id="customerModalLogo" src="" alt="" class="split-modal-logo" />
+          <span class="split-media-label" id="customerModalCategory"></span>
+        </div>
+        <div class="split-modal-body">
+          <span class="split-eyebrow">CLIENT CASE STUDY</span>
+          <h3 class="split-title" id="customerModalTitle"></h3>
+          <p class="split-summary" id="customerModalAbout"></p>
+          <div class="split-work-block">
+            <span class="split-sub-label">WORK DONE BY <img src="assets/kala-mark-light.png" alt="कला" class="inline-kala-mark is-sm" /> STUDIOS</span>
+            <p class="split-work-text" id="customerModalWork"></p>
+            <div class="split-actions" id="customerModalActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split-Pane Founder Profile Modal -->
+  <div class="split-modal" id="founderModal" role="dialog" aria-modal="true" aria-labelledby="founderModalName" hidden>
+    <div class="split-modal-backdrop" data-modal-close="founder"></div>
+    <div class="split-modal-dialog">
+      <button type="button" class="split-modal-close" data-modal-close="founder" aria-label="Close founder profile">&times;</button>
+      <div class="split-modal-grid">
+        <div class="split-modal-media is-portrait-stage">
+          <img id="founderModalPhoto" src="" alt="" class="split-modal-portrait" />
+        </div>
+        <div class="split-modal-body">
+          <span class="split-eyebrow">CO-FOUNDER // <img src="assets/kala-mark-light.png" alt="कला" class="inline-kala-mark is-sm" /> STUDIOS</span>
+          <h3 class="split-title" id="founderModalName"></h3>
+          <p class="split-summary" id="founderModalSummary"></p>
+          <div class="split-pills" id="founderModalPills"></div>
+          <div class="split-actions" id="founderModalLinks"></div>
+        </div>
       </div>
     </div>
   </div>

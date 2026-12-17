@@ -1,11 +1,12 @@
 /**
- * Kala Studios — Luxury Minimalist Motion & Interactive Logic
- *  1. Expanding-Dot Preloader -> Kala Studios Wordmark Morph -> Hero Reveal
+ * कला STUDIOS — Luxury Minimalist Motion & Interactive Logic
+ *  1. 4-Step Choreographed Preloader -> Hero Reveal
  *  2. Masked Text Reveals, Parallax Depth, Magnetic Cursor & Magnetic Buttons
  *  3. Sticky Header & Mobile Drawer
  *  4. 4-Row Interactive Services Accordion
- *  5. 5-Tab, 22-Module Cafe Management & POS SaaS Builder
- *  6. One-Project-Per-Screen Filter, YouTube Lightbox & Contact Form
+ *  5. Live Order Flow & 5-Tab, 22-Module Cafe Management & POS SaaS Builder
+ *  6. One-Project-Per-Screen Filter, YouTube Lightbox & Split-Pane Modals
+ *  7. Project Inquiry Form & One-Click Email Copy
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,9 +14,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndNavigation();
   initImmersiveMotion();
   initServicesAccordion();
+  initLivePosFlow();
   initModularPosBuilder();
   initPortfolioFiltering();
-  initVideoLightbox();
+  const videoApi = initVideoLightbox();
+  initCustomerAndFounderModals(videoApi);
   initContactFormAndClipboard();
   updateFooterYear();
 });
@@ -174,7 +177,7 @@ function initImmersiveMotion() {
     };
     requestAnimationFrame(renderCursor);
 
-    const interactiveTargets = document.querySelectorAll('a, button, .customer-logo-slot');
+    const interactiveTargets = document.querySelectorAll('a, button');
     interactiveTargets.forEach((el) => {
       el.addEventListener('mouseenter', () => {
         if (el.dataset.cursor === 'media') {
@@ -439,6 +442,22 @@ function initPortfolioFiltering() {
   });
 }
 
+function initLivePosFlow() {
+  const nodes = Array.from(document.querySelectorAll('.pos-flow-diagram [data-flow-step]'));
+  const statusEl = document.getElementById('posFlowStatus');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!nodes.length || prefersReduced) return;
+
+  const STATUS_LABELS = ['ACTIVE', 'SYNCING', 'DEDUCTING', 'DISPATCHED'];
+  let idx = 0;
+
+  setInterval(() => {
+    idx = (idx + 1) % nodes.length;
+    nodes.forEach((node, i) => node.classList.toggle('is-lit', i === idx));
+    if (statusEl) statusEl.textContent = STATUS_LABELS[idx];
+  }, 1500);
+}
+
 function initVideoLightbox() {
   const modal = document.getElementById('videoModal');
   const backdrop = document.getElementById('modalBackdrop');
@@ -448,7 +467,7 @@ function initVideoLightbox() {
   const catEl = document.getElementById('modalVideoCategory');
   const externalEl = document.getElementById('modalYoutubeExternal');
 
-  if (!modal || !iframe) return;
+  if (!modal || !iframe) return { openModal: () => {} };
 
   let lastTrigger = null;
 
@@ -489,6 +508,245 @@ function initVideoLightbox() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
+
+  return { openModal };
+}
+
+/* ==========================================================================
+   7. SPLIT-PANE CUSTOMER & FOUNDER MODALS
+   ========================================================================== */
+
+function bindSplitModalLifecycle(modalEl, closeSelector) {
+  let lastTrigger = null;
+
+  const open = (trigger) => {
+    if (!modalEl) return;
+    lastTrigger = trigger || null;
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => modalEl.classList.add('is-open'));
+    const closeBtn = modalEl.querySelector('.split-modal-close');
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const close = () => {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!modalEl.classList.contains('is-open')) {
+        modalEl.hidden = true;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+    }, 320);
+  };
+
+  modalEl.querySelectorAll(closeSelector).forEach((el) => {
+    el.addEventListener('click', close);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modalEl.hidden) close();
+  });
+
+  return { open, close };
+}
+
+function initCustomerAndFounderModals(videoApi) {
+  const CUSTOMERS = {
+    'campus-cafe': {
+      name: 'Campus Cafe',
+      category: 'Specialty Campus Cafe',
+      logo: 'assets/logos/campus-cafe.jpg',
+      about: 'A student-led startup cafe bringing specialty coffee and hangout culture to campus.',
+      work: 'Launch Trailer — Commercial cinematography & startup launch campaign.',
+      videos: [
+        {
+          label: 'Watch Launch Trailer',
+          id: 'ZCwaKYhrdEY',
+          title: 'Campus Cafe — Startup Launch Trailer',
+          category: 'Commercial Cinematography',
+          url: 'https://youtu.be/ZCwaKYhrdEY'
+        }
+      ]
+    },
+    'bit-for-bytes': {
+      name: 'Bit for Bytes',
+      category: 'Tech & Creative Launches',
+      logo: 'assets/logos/bit-for-bytes.jpg',
+      about: 'A tech & creative brand focused on high-energy digital launches and audience engagement.',
+      work: 'Official Trailer & Launch Video / Promotion Part 2 — Motion storytelling & retention edits.',
+      videos: [
+        {
+          label: 'Official Trailer',
+          id: 'nA3B8FYgkSY',
+          title: 'Bit for Bytes — Official Trailer',
+          category: 'Brand Promo',
+          url: 'https://youtu.be/nA3B8FYgkSY'
+        },
+        {
+          label: 'Promotion Part 2',
+          id: 't6-uj5Qql2Q',
+          title: 'Bit for Bytes — Promotion Part 2',
+          category: 'Retention Edit',
+          url: 'https://youtu.be/t6-uj5Qql2Q'
+        }
+      ]
+    },
+    'art-and-dine': {
+      name: 'Art & Dine',
+      category: 'Culinary & Live Experiences',
+      logo: 'assets/logos/art-and-dine.jpg',
+      about: 'A culinary and dining destination blending atmosphere, food, and live experiences.',
+      work: 'Full Event Coverage & Hospitality Marketing Reel — Visual dining & ambiance storytelling.',
+      videos: [
+        {
+          label: 'Watch Hospitality Reel',
+          id: '-QjTF4JuC3E',
+          title: 'Art and Dine — Hospitality Marketing Reel',
+          category: 'Hospitality Reel',
+          url: 'https://youtu.be/-QjTF4JuC3E'
+        }
+      ]
+    }
+  };
+
+  const FOUNDERS = {
+    raghuraj: {
+      name: 'Raghuraj Pratap Singh',
+      photo: 'assets/raghuraj-avatar.jpg',
+      alt: 'Raghuraj Pratap Singh avatar portrait',
+      summary:
+        'Cinematographer, app developer, and website builder leading software architecture and commercial cinematography at Kala Studios.',
+      pills: ['App Development', 'Website Building', 'Cinematography'],
+      links: [
+        { label: '@raghuraj_singhhh', url: 'https://instagram.com/raghuraj_singhhh', primary: true },
+        { label: 'github.com/Raghuraj1', url: 'https://github.com/Raghuraj1', primary: false }
+      ]
+    },
+    nihal: {
+      name: 'Nihal Verma',
+      photo: 'assets/nihal-avatar.jpg',
+      alt: 'Nihal Verma avatar portrait',
+      summary:
+        'Video editor, carousel and poster designer, and content creator leading reels editing, visual creatives, and content calendars at Kala Studios.',
+      pills: ['Reels Editing', 'Carousels & Posters', 'Content Creation'],
+      links: [
+        { label: '@nihalflims', url: 'https://instagram.com/nihalflims', primary: true }
+      ]
+    }
+  };
+
+  // Customer Split-Pane Modal
+  const custModalEl = document.getElementById('customerModal');
+  if (custModalEl) {
+    const custCtrl = bindSplitModalLifecycle(custModalEl, '[data-modal-close="customer"]');
+    const logoEl = document.getElementById('customerModalLogo');
+    const catEl = document.getElementById('customerModalCategory');
+    const titleEl = document.getElementById('customerModalTitle');
+    const aboutEl = document.getElementById('customerModalAbout');
+    const workEl = document.getElementById('customerModalWork');
+    const actionsEl = document.getElementById('customerModalActions');
+
+    document.querySelectorAll('[data-customer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const data = CUSTOMERS[btn.dataset.customer];
+        if (!data) return;
+
+        if (logoEl) {
+          logoEl.src = data.logo;
+          logoEl.alt = data.name;
+        }
+        if (catEl) catEl.textContent = data.category;
+        if (titleEl) titleEl.textContent = data.name;
+        if (aboutEl) aboutEl.textContent = data.about;
+        if (workEl) workEl.textContent = data.work;
+
+        if (actionsEl) {
+          actionsEl.innerHTML = '';
+          data.videos.forEach((vid, index) => {
+            const watchBtn = document.createElement('button');
+            watchBtn.type = 'button';
+            watchBtn.className = index === 0 ? 'btn btn-pill btn-orange' : 'btn btn-pill btn-outline-light';
+            watchBtn.textContent = `${vid.label} ▶`;
+            watchBtn.addEventListener('click', () => {
+              custCtrl.close();
+              setTimeout(() => {
+                videoApi.openModal({
+                  id: vid.id,
+                  title: vid.title,
+                  category: vid.category,
+                  url: vid.url,
+                  trigger: btn
+                });
+              }, 240);
+            });
+            actionsEl.appendChild(watchBtn);
+
+            const ytLink = document.createElement('a');
+            ytLink.href = vid.url;
+            ytLink.target = '_blank';
+            ytLink.rel = 'noopener noreferrer';
+            ytLink.className = 'btn btn-pill btn-outline-light';
+            ytLink.textContent = 'YouTube ↗';
+            actionsEl.appendChild(ytLink);
+          });
+        }
+
+        custCtrl.open(btn);
+      });
+    });
+  }
+
+  // Founder Split-Pane Modal
+  const founderModalEl = document.getElementById('founderModal');
+  if (founderModalEl) {
+    const founderCtrl = bindSplitModalLifecycle(founderModalEl, '[data-modal-close="founder"]');
+    const photoEl = document.getElementById('founderModalPhoto');
+    const nameEl = document.getElementById('founderModalName');
+    const summaryEl = document.getElementById('founderModalSummary');
+    const pillsEl = document.getElementById('founderModalPills');
+    const linksEl = document.getElementById('founderModalLinks');
+
+    document.querySelectorAll('[data-founder]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const data = FOUNDERS[btn.dataset.founder];
+        if (!data) return;
+
+        if (photoEl) {
+          photoEl.src = data.photo;
+          photoEl.alt = data.alt;
+        }
+        if (nameEl) nameEl.textContent = data.name;
+        if (summaryEl) summaryEl.textContent = data.summary;
+
+        if (pillsEl) {
+          pillsEl.innerHTML = '';
+          data.pills.forEach((pillText) => {
+            const span = document.createElement('span');
+            span.className = 'split-pill';
+            span.textContent = pillText;
+            pillsEl.appendChild(span);
+          });
+        }
+
+        if (linksEl) {
+          linksEl.innerHTML = '';
+          data.links.forEach((link) => {
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = link.primary ? 'btn btn-pill btn-white' : 'btn btn-pill btn-outline-light';
+            a.textContent = `${link.label} ↗`;
+            linksEl.appendChild(a);
+          });
+        }
+
+        founderCtrl.open(btn);
+      });
+    });
+  }
 }
 
 function initContactFormAndClipboard() {
@@ -497,7 +755,7 @@ function initContactFormAndClipboard() {
 
   if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.copyText || 'singhraghuraj072@gmail.com';
+      const email = copyBtn.dataset.copyText || 'support.kalastudios@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
       } catch {
@@ -592,7 +850,7 @@ function initContactFormAndClipboard() {
     if (confirmName) confirmName.textContent = nameVal;
     if (confirmSummary) confirmSummary.textContent = summaryText;
     if (mailtoLink) {
-      mailtoLink.href = `mailto:singhraghuraj072@gmail.com?subject=${encodeURIComponent(
+      mailtoLink.href = `mailto:support.kalastudios@gmail.com?subject=${encodeURIComponent(
         `[Kala Studios] ${businessVal || nameVal}`
       )}&body=${encodeURIComponent(summaryText)}`;
     }
